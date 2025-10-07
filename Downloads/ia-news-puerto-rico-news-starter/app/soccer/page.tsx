@@ -1,0 +1,14 @@
+import NewsCard from '../../components/NewsCard'
+import sample from '../../data/sample/news.json'
+
+export default function Soccer() {
+  const soccer = sample.articles.filter((a: any) => a.category === 'soccer')
+  return (
+    <div>
+      <h1 className="text-3xl font-bold mb-4">Soccer</h1>
+      <div className="space-y-4">
+        {soccer.map((a: any, i: number) => <NewsCard key={i} article={a} />)}
+      </div>
+    </div>
+  )
+}
